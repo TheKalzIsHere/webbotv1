@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>Kallparker MD</title>
+<meta name="description" content="Pilih nama, tautkan nomor, dan bot WhatsApp-mu langsung online. Gratis untuk semua, tanpa server sendiri.">
+<meta name="theme-color" content="#eef1f6">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Kallparker MD — Bot WhatsApp">
+<meta property="og:description" content="Kallparker MD — dashboard multi bot WhatsApp, multi nomor, dengan notifikasi realtime.">
+<meta property="og:url" content="https://hayase.my.id">
+<meta property="og:image" content="https://hayase.my.id/assets/imagekiyzx.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css?v=20261223m">
+<link rel="stylesheet" href="css/archive.css?v=20261223m">
+<link rel="stylesheet" href="css/chat.css?v=20261223m">
+<script>
+  try { var t = localStorage.getItem("kz-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  /* Intro: tampil seketika sebelum CSS lain selesai dimuat */
+  #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:0;background:#eef1f6;color:#0f172a;transition:opacity .45s ease,visibility .45s}
+  html[data-theme=dark] #splash{background:#090d16;color:#eef2f8}
+  #splash.out{opacity:0;visibility:hidden}
+  #splash .sp-in{display:grid;justify-items:center;gap:18px}
+  #splash .sp-mark{position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;background:rgba(15,23,42,.05);animation:sp-pop .7s cubic-bezier(.2,1.1,.4,1) both}
+  html[data-theme=dark] #splash .sp-mark{background:rgba(255,255,255,.06)}
+  #splash .sp-mark svg{width:76px;height:76px}
+  #splash .sp-arc{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);animation:sp-spin 1.6s linear infinite}
+  #splash .sp-arc circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:22 150;opacity:.7}
+  #splash .sp-name{font:700 21px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.14em;opacity:.8;animation:sp-up .6s .25s ease both}
+  #splash .sp-line{width:74px;height:2px;border-radius:2px;background:currentColor;opacity:.85;transform-origin:left;animation:sp-line 1.1s .3s ease-in-out infinite alternate}
+  @keyframes sp-pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+  @keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:.8;transform:none}}
+  @keyframes sp-spin{to{transform:rotate(360deg)}}
+  @keyframes sp-line{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Memuat Kallparker MD">
+  <div class="sp-in">
+    <div class="sp-mark">
+      <svg class="sp-arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="48" transform="rotate(180 50 50)"/></svg>
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <ellipse cx="50" cy="13" rx="19" ry="5.5" stroke-width="3.2" transform="rotate(-8 50 13)" opacity=".75"/>
+        <path d="M19 86 L44.5 29 Q50 19 55.5 29 L81 86" stroke-width="15"/>
+        <path d="M34 55 L50 71 L66 55 M50 71 V86" stroke-width="10"/>
+      </svg>
+    </div>
+    <div class="sp-name">KALLPARKER MD</div>
+    <div class="sp-line"></div>
+  </div>
+</div>
+<div id="app"><div class="boot"><div class="spin" role="status" aria-label="Memuat"></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal"></div>
+<noscript><p style="padding:24px">Kallparker MD membutuhkan JavaScript untuk berjalan.</p></noscript>
+<script>
+  // Intro tampil minimal ±1,2 dtk supaya terasa mulus, lalu memudar begitu halaman siap (maks. 4 dtk).
+  (function () {
+    var s = document.getElementById("splash"), t0 = Date.now(), done = false;
+    function hide() { if (done) return; done = true; s.classList.add("out"); setTimeout(function () { s.remove(); }, 600); }
+    function ready() { setTimeout(hide, Math.max(0, 1200 - (Date.now() - t0))); }
+    if (document.readyState === "complete") ready(); else addEventListener("load", ready);
+    setTimeout(hide, 4000);
+  })();
+</script>
+<script type="module" src="js/main.js?v=20261223m"></script>
+</body>
+</html>
